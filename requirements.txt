@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pymupdf
+scikit-learn
+numpy
+httpx
+python-dotenv
+pytest
+# optional dense embeddings: sentence-transformers

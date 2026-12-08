@@ -1,0 +1,18 @@
+{
+  "Table 5.3.1": [
+    ["", "Predicted Positive", "Predicted Negative"],
+    ["Actual Positive", "True positive (TP)", "False negative (FN)"],
+    ["Actual Negative", "False positive (FP)", "True negative (TN)"]
+  ],
+  "Table A.1.1": [
+    ["Algorithm", "Interpretability", "Needs scaling", "Scales to big data", "Best suited for"],
+    ["Linear / logistic regression", "high", "yes", "yes", "baselines, explanation, many sparse features"],
+    ["k-nearest neighbours", "medium", "yes", "slow", "small, low-dimensional data"],
+    ["Naïve Bayes", "medium", "no", "yes", "text classification"],
+    ["Decision tree", "high", "no", "yes", "readable rules, mixed feature types"],
+    ["Random forest", "medium", "no", "yes", "robust default for tables"],
+    ["Gradient boosting", "low", "no", "yes", "highest accuracy on tables"],
+    ["Kernel SVM", "low", "yes", "slow", "medium-sized, high-dimensional data"],
+    ["Neural network", "low", "yes", "yes", "images, audio, text, very large data"]
+  ]
+}

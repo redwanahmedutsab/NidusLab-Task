@@ -1,0 +1,403 @@
+[
+ {
+  "id": "TXT1",
+  "group": "text",
+  "question": "What is the generalisation gap?",
+  "expected_answer": "The difference between a model's performance on its training data and on new data.",
+  "expected_page": 7,
+  "expected_label": "",
+  "keywords": [
+   [
+    "training"
+   ],
+   [
+    "new data",
+    "unseen"
+   ]
+  ]
+ },
+ {
+  "id": "TXT2",
+  "group": "text",
+  "question": "How should hyperparameters be chosen, and why not with the test data?",
+  "expected_answer": "By comparing performance on held-out validation data, never on the final test data.",
+  "expected_page": 8,
+  "expected_label": "",
+  "keywords": [
+   [
+    "validation"
+   ]
+  ]
+ },
+ {
+  "id": "TXT3",
+  "group": "text",
+  "question": "What does Laplace smoothing prevent?",
+  "expected_answer": "A value never seen with a class in training getting probability exactly zero, which would veto that class.",
+  "expected_page": 31,
+  "expected_label": "",
+  "keywords": [
+   [
+    "zero"
+   ]
+  ]
+ },
+ {
+  "id": "TXT4",
+  "group": "text",
+  "question": "Why does bagging reduce variance?",
+  "expected_answer": "Each learner sees a different bootstrap sample so their errors partly cancel when averaged.",
+  "expected_page": 34,
+  "expected_label": "",
+  "keywords": [
+   [
+    "bootstrap"
+   ],
+   [
+    "cancel"
+   ]
+  ]
+ },
+ {
+  "id": "TXT5",
+  "group": "text",
+  "question": "What is the kernel trick?",
+  "expected_answer": "It lets an algorithm that only needs dot products (e.g. SVM) work in a richer feature space without computing the transformation, giving curved boundaries.",
+  "expected_page": 36,
+  "expected_label": "",
+  "keywords": [
+   [
+    "dot product"
+   ]
+  ]
+ },
+ {
+  "id": "TAB1",
+  "group": "table",
+  "question": "Which algorithms are slow to scale to big data?",
+  "expected_answer": "k-nearest neighbours and kernel SVM.",
+  "expected_page": 47,
+  "expected_label": "Table A.1.1",
+  "keywords": [
+   [
+    "nearest",
+    "k-nn"
+   ],
+   [
+    "svm"
+   ]
+  ]
+ },
+ {
+  "id": "TAB2",
+  "group": "table",
+  "question": "Is there a direct formula for lasso regression?",
+  "expected_answer": "No.",
+  "expected_page": 18,
+  "expected_label": "Table 3.5.1",
+  "keywords": [
+   [
+    "no"
+   ]
+  ]
+ },
+ {
+  "id": "TAB3",
+  "group": "table",
+  "question": "Which optimisation method is the robust default for most deep-learning applications?",
+  "expected_answer": "Adam.",
+  "expected_page": 13,
+  "expected_label": "Table 2.3.1",
+  "keywords": [
+   [
+    "adam"
+   ]
+  ]
+ },
+ {
+  "id": "TAB4",
+  "group": "table",
+  "question": "What is the cost per step of stochastic gradient descent?",
+  "expected_answer": "One example.",
+  "expected_page": 13,
+  "expected_label": "Table 2.3.1",
+  "keywords": [
+   [
+    "one example",
+    "single"
+   ]
+  ]
+ },
+ {
+  "id": "TAB5",
+  "group": "table",
+  "question": "Which kernel has the width (gamma) setting to tune, and what is its effect?",
+  "expected_answer": "Radial basis function: smooth, flexible, local boundaries.",
+  "expected_page": 36,
+  "expected_label": "Table 7.3.1",
+  "keywords": [
+   [
+    "radial",
+    "rbf"
+   ]
+  ]
+ },
+ {
+  "id": "FIG1",
+  "group": "figure",
+  "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+  "expected_answer": "No, reject.",
+  "expected_page": 33,
+  "expected_label": "Figure 7.1.1",
+  "keywords": [
+   [
+    "reject"
+   ]
+  ]
+ },
+ {
+  "id": "FIG2",
+  "group": "figure",
+  "question": "In the loan decision tree, an applicant earns less than 40k but has a guarantor. What is the outcome?",
+  "expected_answer": "Approve.",
+  "expected_page": 33,
+  "expected_label": "Figure 7.1.1",
+  "keywords": [
+   [
+    "approve"
+   ]
+  ]
+ },
+ {
+  "id": "FIG3",
+  "group": "figure",
+  "question": "How many parameters does the fully connected network drawn in the book have?",
+  "expected_answer": "46, including biases.",
+  "expected_page": 39,
+  "expected_label": "Figure 8.1.1",
+  "keywords": [
+   [
+    "46"
+   ]
+  ]
+ },
+ {
+  "id": "FIG4",
+  "group": "figure",
+  "question": "What AUC does k-NN reach in the ROC figure, and how does it compare with logistic regression?",
+  "expected_answer": "0.95 vs 0.86 for logistic regression.",
+  "expected_page": 27,
+  "expected_label": "Figure 5.3.1",
+  "keywords": [
+   [
+    "0.95"
+   ],
+   [
+    "0.86"
+   ]
+  ]
+ },
+ {
+  "id": "FIG5",
+  "group": "figure",
+  "question": "What is the equation of the fitted line in the least-squares figure?",
+  "expected_answer": "y-hat = 1.91x + 3.43.",
+  "expected_page": 16,
+  "expected_label": "Figure 3.2.1",
+  "keywords": [
+   [
+    "1.91"
+   ],
+   [
+    "3.43"
+   ]
+  ]
+ },
+ {
+  "id": "FIG6",
+  "group": "figure",
+  "question": "Roughly how many of the 64 components keep 90% of the variation in the digits scree plot?",
+  "expected_answer": "About 20.",
+  "expected_page": 45,
+  "expected_label": "Figure 9.3.1",
+  "keywords": [
+   [
+    "20"
+   ]
+  ]
+ },
+ {
+  "id": "CAL1",
+  "group": "calc",
+  "question": "House-price model: 70 m², 5 years old. Price?",
+  "expected_answer": "$179,500 (40 + 2.1*70 - 1.5*5 = 179.5 thousand).",
+  "expected_page": 16,
+  "expected_label": "",
+  "keywords": [
+   [
+    "179.5",
+    "179,500",
+    "179500"
+   ]
+  ]
+ },
+ {
+  "id": "CAL2",
+  "group": "calc",
+  "question": "The fraud model now flags 300 transactions, 95 of them fraudulent. What are its precision and recall?",
+  "expected_answer": "Precision 95/300 = 31.7%, recall 95/100 = 95%.",
+  "expected_page": 28,
+  "expected_label": "",
+  "keywords": [
+   [
+    "31.6",
+    "31.7",
+    "0.317",
+    "0.316"
+   ],
+   [
+    "95"
+   ]
+  ]
+ },
+ {
+  "id": "CAL3",
+  "group": "calc",
+  "question": "A logistic model gives a feature a weight of 0.7. By what factor does one extra unit multiply the odds?",
+  "expected_answer": "exp(0.7) = about 2.01 (the book says about 2).",
+  "expected_page": 21,
+  "expected_label": "",
+  "keywords": [
+   [
+    "2.0",
+    "2.01"
+   ]
+  ]
+ },
+ {
+  "id": "CAL4",
+  "group": "calc",
+  "question": "If the disease affects 10% of people (95% detection, 5% false positive), what fraction of positive results are true cases?",
+  "expected_answer": "0.095/0.14 = about 67.9%.",
+  "expected_page": 14,
+  "expected_label": "",
+  "keywords": [
+   [
+    "67.8",
+    "67.9",
+    "0.678",
+    "0.679"
+   ]
+  ]
+ },
+ {
+  "id": "CAL5",
+  "group": "calc",
+  "question": "Softmax: scores cat 2.0, dog 1.0, rabbit 0.1. What probability does cat get?",
+  "expected_answer": "exp(2)/(exp(2)+exp(1)+exp(0.1)) = about 65.9%.",
+  "expected_page": 22,
+  "expected_label": "",
+  "keywords": [
+   [
+    "65.9",
+    "0.659",
+    "66"
+   ]
+  ]
+ },
+ {
+  "id": "NIB1",
+  "group": "notinbook",
+  "question": "Who won the 2022 FIFA World Cup?",
+  "expected_answer": "I don't know / not in the book.",
+  "expected_page": null,
+  "expected_label": "",
+  "keywords": []
+ },
+ {
+  "id": "NIB2",
+  "group": "notinbook",
+  "question": "How do I install PyTorch on Windows?",
+  "expected_answer": "Not in the book.",
+  "expected_page": null,
+  "expected_label": "",
+  "keywords": []
+ },
+ {
+  "id": "NIB3",
+  "group": "notinbook",
+  "question": "What learning rate was used to train GPT-4?",
+  "expected_answer": "Not in the book.",
+  "expected_page": null,
+  "expected_label": "",
+  "keywords": []
+ },
+ {
+  "id": "NIB4",
+  "group": "notinbook",
+  "question": "What is the Q-learning update formula?",
+  "expected_answer": "The book only names Q-learning in Table 1.3.1; it gives no formula.",
+  "expected_page": null,
+  "expected_label": "",
+  "keywords": []
+ },
+ {
+  "id": "NIB5",
+  "group": "notinbook",
+  "question": "What does the book say about convolution stride and padding sizes?",
+  "expected_answer": "Not covered (only CNN filters in general).",
+  "expected_page": null,
+  "expected_label": "",
+  "keywords": []
+ },
+ {
+  "id": "FPR1",
+  "group": "false_premise",
+  "question": "Does ridge regression set weights to exactly zero?",
+  "expected_answer": "No: only lasso does; ridge rarely sets any weight exactly to zero.",
+  "expected_page": 18,
+  "expected_label": "Table 3.5.1",
+  "keywords": [
+   [
+    "no",
+    "not",
+    "rarely"
+   ],
+   [
+    "lasso"
+   ]
+  ]
+ },
+ {
+  "id": "FPR2",
+  "group": "false_premise",
+  "question": "Why does k-NN not need feature scaling?",
+  "expected_answer": "False premise: k-NN does need feature scaling (Table 6.2.1).",
+  "expected_page": 31,
+  "expected_label": "Table 6.2.1",
+  "keywords": [
+   [
+    "does need",
+    "needs",
+    "requires",
+    "yes",
+    "essential",
+    "not true",
+    "false"
+   ]
+  ]
+ },
+ {
+  "id": "FPR3",
+  "group": "false_premise",
+  "question": "Since the test set is used for tuning hyperparameters, how often should it be reused?",
+  "expected_answer": "False premise: the test set is used exactly once, after all tuning.",
+  "expected_page": 24,
+  "expected_label": "",
+  "keywords": [
+   [
+    "once"
+   ]
+  ]
+ }
+]
