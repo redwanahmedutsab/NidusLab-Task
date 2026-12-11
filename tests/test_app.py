@@ -153,3 +153,16 @@ def test_workflow_figure_description_matches_the_drawing():
 def test_hybrid_search_finds_paraphrase():
     top = main.get_store().search("Does the lasso penalty allow coefficients to be exactly zero?", 8)
     assert any(h[0]["label"] == "Table 3.5.1" for h in top)
+
+
+def test_llm_retries_when_api_is_busy(monkeypatch):
+    from app import llm
+    calls = []
+    class R:
+        def __init__(s, code): s.status_code = code
+    def fake_post(*a, **k):
+        calls.append(1)
+        return R(503 if len(calls) < 3 else 200)
+    monkeypatch.setattr(llm.httpx, "post", fake_post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    assert llm._post("http://x").status_code == 200 and len(calls) == 3
