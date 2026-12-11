@@ -16,7 +16,45 @@ The 4 questions from the task statement are TAB1 (tables), FIG1 (tree), CAL1 (ho
 
 ## Full-pipeline results (written by `scripts/evaluate.py full --write-report`)
 <!-- RESULTS:START -->
-_Not run yet._
+Run on 2026-12-11 17:04 with LLM_PROVIDER=gemini, retrieval = lexical TF-IDF + dense 'lsa' in chromadb.
+
+| Group | Correct | Questions |
+|---|---|---|
+| text | 5/5 | 5 |
+| table | 5/5 | 5 |
+| figure | 6/6 | 6 |
+| calc | 1/5 | 5 |
+| notinbook | 5/5 | 5 |
+| false_premise | 1/3 | 3 |
+| paraphrase | 6/8 | 8 |
+| **Total** | **29/37** | 37 |
+
+Failed questions (raw answers in `tests/results_full.json`):
+
+- **CAL2** (calc): The fraud model now flags 300 transactions, 95 of them fraudulent. What are its precision and recall?  
+  expected: Precision 95/300 = 31.7%, recall 95/100 = 95%.  
+  got: I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.
+- **CAL3** (calc): A logistic model gives a feature a weight of 0.7. By what factor does one extra unit multiply the odds?  
+  expected: exp(0.7) = about 2.01 (the book says about 2).  
+  got: According to Section 4.3 (Chapter 4 Exercises), a weight of 0.7 in a logistic model multiplies the odds by about 2, meaning each additional unit makes the event roughly twice as likely in odds terms.
+- **CAL4** (calc): If the disease affects 10% of people (95% detection, 5% false positive), what fraction of positive results are true cases?  
+  expected: 0.095/0.14 = about 67.9%.  
+  got: I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.
+- **CAL5** (calc): Softmax: scores cat 2.0, dog 1.0, rabbit 0.1. What probability does cat get?  
+  expected: exp(2)/(exp(2)+exp(1)+exp(0.1)) = about 65.9%.  
+  got: According to section 4.3 (Worked Example: From scores to probabilities), when a three-class model outputs scores of 2.0 for "cat", 1.0 for "dog", and 0.1 for "rabbit", the softmax function converts th
+- **FPR1** (false_premise): Does ridge regression set weights to exactly zero?  
+  expected: No: only lasso does; ridge rarely sets any weight exactly to zero.  
+  got: No, according to Table 3.5.1 and section 3.5, ridge regression does not set weights exactly to zero.
+- **FPR2** (false_premise): Why does k-NN not need feature scaling?  
+  expected: False premise: k-NN does need feature scaling (Table 6.2.1).  
+  got: I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.
+- **PAR1** (paraphrase): Which methods struggle when the dataset is huge?  
+  expected: k-nearest neighbours and kernel SVM scale slowly (Table A.1.1).  
+  got: According to Table 2.3.1 in section 2.3, batch gradient descent has a cost per step of the "whole dataset," making it suitable for small problems rather than very large data. Conversely, stochastic gr
+- **PAR4** (paraphrase): How many learnable weights does the 3-4-4-2 network contain?  
+  expected: 46 parameters including biases (Figure 8.1.1).  
+  got: According to Figure 8.1.1, the fully connected network with 3 inputs, two hidden layers of 4 units, and 2 outputs contains  parameters in total, including biases.
 <!-- RESULTS:END -->
 
 ## Mistakes found (real ones, from building and testing)

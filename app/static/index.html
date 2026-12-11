@@ -1,69 +1,121 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Machine Learning Essentials – chatbot</title>
+<title>Ask the book · Machine Learning Essentials</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f7f9;--card:#fff;--ink:#1d2330;--mut:#667085;--acc:#2f5d9e;--line:#e3e6ec}
-@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e8eaee;--mut:#9aa3b2;--acc:#7fb0ff;--line:#2d333d}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-h1{font-size:17px;margin:0}small,.mut{color:var(--mut)}
-main{max-width:880px;margin:0 auto;padding:16px}
-.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
-.q{border-left:4px solid var(--acc)}
-.ev{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
-table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}
-td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}th{background:var(--bg)}
-img{max-width:100%;border:1px solid var(--line);border-radius:6px;margin-top:6px}
-.tag{display:inline-block;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1px 9px;margin:2px 4px 2px 0}
-form{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
-input{flex:1;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-button{padding:9px 14px;border-radius:8px;border:0;background:var(--acc);color:#fff;font:inherit;cursor:pointer}
-button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
-.ex button{margin:2px 4px 2px 0;font-size:13px}
-details summary{cursor:pointer;color:var(--acc)}
+:root{--bg:#070b1f;--panel:rgba(16,23,54,.78);--ink:#e8ecff;--mut:#8f9ac4;--line:#232d62;--a:#5ee7ff;--b:#8b7bff;--hit:#ffc86b;
+--mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Space Grotesk",system-ui,sans-serif}
+:root[data-theme=light]{--bg:#eef1fc;--panel:rgba(255,255,255,.86);--ink:#111739;--mut:#555f8c;--line:#ccd3f0;--a:#0777a0;--b:#5b46d6;--hit:#a85f00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);min-height:100vh;transition:background .4s,color .4s}
+canvas{position:fixed;inset:0;z-index:-1}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(120,140,255,.035) 3px 4px)}
+a{color:var(--a)}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px;transition:border-color .2s,transform .15s}
+button:hover{border-color:var(--a)}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4vw;font:13px var(--mono);flex-wrap:wrap}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;max-width:1280px;margin:auto;padding:0 4vw}
+h1{font-size:clamp(40px,7vw,92px);line-height:1;letter-spacing:-.035em;margin:6vh 0 18px}
+.lead{color:var(--mut);max-width:56ch;margin:0 0 28px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.ex button{text-align:left;background:var(--panel);padding:14px;font-size:14px}
+.ex button:hover{transform:translateY(-3px)}
+.q{font:600 15px var(--mono);margin:34px 0 10px;color:var(--a)}.q::before{content:"> "}
+.card{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--b);border-radius:4px 14px 14px 4px;padding:18px 20px;backdrop-filter:blur(8px)}
+.ans{white-space:pre-wrap}.busy::after{content:"▋";color:var(--a);animation:bl .8s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.met,.src{font:12px/1.7 var(--mono);color:var(--mut);margin-top:12px}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:14px}summary{cursor:pointer;font:13px var(--mono);color:var(--hit)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}th,td{border:1px solid var(--line);padding:5px 9px;text-align:left}th{color:var(--a)}
+img{max-width:100%;border-radius:8px;margin-top:8px}
+form{position:sticky;bottom:0;display:flex;gap:10px;padding:18px 0;margin-top:28px;background:linear-gradient(transparent,var(--bg) 35%)}
+input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:15px 16px}input:focus{border-color:var(--a);box-shadow:0 0 24px -6px var(--a);outline:0}
+form button{background:linear-gradient(110deg,var(--a),var(--b));border:0;color:#070b1f;font-weight:700;padding:0 26px}
+:root[data-theme=light] form button{color:#fff}
+aside{position:sticky;top:20px;align-self:start;margin-top:6vh;font:12px var(--mono);color:var(--mut)}
+#map{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0}
+#map button{aspect-ratio:3/4;padding:0;font-size:10px;border-radius:3px}
+#map button.hit{background:var(--hit);border-color:var(--hit);color:#070b1f;box-shadow:0 0 14px var(--hit)}
+#view img{border:1px solid var(--line)}
+#boot{position:fixed;inset:0;z-index:9;background:var(--bg);padding:12vh 8vw;font:14px/2 var(--mono);color:var(--a);white-space:pre-wrap}
+@media(max-width:860px){.shell{grid-template-columns:1fr}aside{position:static;margin:0 0 30px}#map{grid-template-columns:repeat(12,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>Machine Learning Essentials – ask the book</h1>
-<span><small id="stats"></small> <button class="ghost" id="clr">New chat</button></span></header>
-<main>
-<div class="ex mut">Try: 
-<button class="ghost">Which algorithms are slow to scale to big data?</button>
-<button class="ghost">Loan tree: income above 40k, debt ratio 0.5. Approve?</button>
-<button class="ghost">House-price model: 70 m², 5 years old. Price?</button>
-<button class="ghost">Does ridge regression set weights to exactly zero?</button></div>
-<div id="log"></div>
-<form id="f"><input id="q" placeholder="Ask a question about the book…" autocomplete="off" maxlength="2000" autofocus><button>Ask</button></form>
+<div id="boot" hidden></div><canvas id="bg" aria-hidden="true"></canvas>
+<header><a href="https://redwanahmedutsab.vercel.app" target="_blank" rel="noopener">Redwan Ahmed Utsab</a>
+<span><span id="stats"></span> <button id="theme">Light mode</button> <button id="clr">New chat</button></span></header>
+<div class="shell"><main>
+<h1 id="title">Ask the book.</h1>
+<p class="lead">Answers come only from Machine Learning Essentials, with the tables, figures and page numbers behind them.</p>
+<div class="ex">
+<button>Which algorithms are slow to scale to big data?</button>
+<button>Loan tree: income above 40k, debt ratio 0.5. Approve?</button>
+<button>House-price model: 70 m², 5 years old. Price?</button>
+<button>Does ridge regression set weights to exactly zero?</button></div>
+<div id="log" aria-live="polite"></div>
+<form id="f"><input id="q" aria-label="Your question" placeholder="Ask a question about the book" autocomplete="off" maxlength="2000"><button>Ask</button></form>
 </main>
+<aside>Pages in the book. Cited pages light up; select one to read it.<div id="map"></div><div id="view"></div></aside></div>
 <script>
-let sid=null;const log=document.getElementById('log'),q=document.getElementById('q');
-const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function evidenceHTML(ev){return ev.map(e=>{
- let h=`<div class="ev"><span class="tag">${esc(e.type)}${e.label?' '+esc(e.label):''}</span><span class="tag">p. ${e.page}</span><span class="tag">${esc(e.section)}</span>`;
- if(e.caption)h+=`<div class="mut">${esc(e.caption)}</div>`;
- if(e.rows)h+='<table>'+e.rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')+'</tr>').join('')+'</table>';
+const $=id=>document.getElementById(id),log=$('log'),q=$('q'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
+let sid=null,busy=false,energy=0;
+
+function setTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='light'?'Dark mode':'Light mode';store('theme',t)}
+setTheme(store('theme')||'dark');
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+
+// page map
+for(let n=1;n<=48;n++){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-label','Show page '+n);b.onclick=()=>show(n);$('map').appendChild(b)}
+function show(n){$('view').innerHTML=`<img src="/page/${n}.png" alt="PDF page ${n}">`}
+function light(src){[...$('map').children].forEach((b,i)=>b.classList.toggle('hit',src.some(s=>s.page===i+1)))}
+
+// background: drifting vectors that link to neighbours, and speed up while searching
+const c=$('bg'),x=c.getContext('2d');let pts=[],mx=-999,my=-999;
+function size(){c.width=innerWidth;c.height=innerHeight;pts=Array.from({length:Math.min(110,innerWidth/13)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,u:Math.random()-.5,v:Math.random()-.5}))}
+function draw(){x.clearRect(0,0,c.width,c.height);const col=getComputedStyle(document.documentElement).getPropertyValue(busy?'--a':'--b');
+ energy+=((busy?4:1)-energy)*.04;x.fillStyle=x.strokeStyle=col;
+ pts.forEach((p,i)=>{p.x=(p.x+p.u*energy*.4+c.width)%c.width;p.y=(p.y+p.v*energy*.4+c.height)%c.height;
+  x.globalAlpha=.6;x.fillRect(p.x,p.y,2,2);
+  for(const o of [...pts.slice(i+1),{x:mx,y:my}]){const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<130){x.globalAlpha=(1-d/130)*.35;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(o.x,o.y);x.stroke()}}});
+ if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',()=>{size();if(still)draw()});addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});size();draw();
+
+// boot sequence (once per tab), then decode the heading
+function decode(){if(still)return;const t='Ask the book.';let i=0;const id=setInterval(()=>{$('title').textContent=[...t].map((ch,k)=>k<i||ch===' '?ch:'#%&01<>/'[Math.random()*9|0]).join('');if((i+=.5)>t.length){clearInterval(id);$('title').textContent=t}},35)}
+(function boot(){let seen;try{seen=sessionStorage.getItem('boot')}catch{}
+ if(seen||still)return decode();
+ const el=$('boot'),t='> loading Machine_Learning_Essentials.pdf\n> indexing text, tables and figures\n> ready';let i=0;el.hidden=false;
+ const end=()=>{if(el.hidden)return;clearInterval(id);el.hidden=true;try{sessionStorage.setItem('boot',1)}catch{}decode();q.focus()};
+ const id=setInterval(()=>{el.textContent=t.slice(0,i+=2);if(i>t.length+20)end()},25);el.onclick=end;addEventListener('keydown',end,{once:true})})();
+
+function evidence(ev){return ev.map(e=>{
+ let h=`<details${e.rows?' open':''}><summary>${esc(e.type)} ${esc(e.label||'')} · page ${+e.page} · ${esc(e.section)}</summary>`;
+ if(e.caption)h+=`<div>${esc(e.caption)}</div>`;
+ if(e.rows)h+='<div class="scroll"><table>'+e.rows.map((r,i)=>'<tr>'+r.map(v=>i?`<td>${esc(v)}</td>`:`<th>${esc(v)}</th>`).join('')+'</tr>').join('')+'</table></div>';
  if(e.description)h+=`<p>${esc(e.description)}</p>`;
- if(e.text)h+=`<p class="mut">${esc(e.text)}</p>`;
- if(e.image_url)h+=`<details><summary>Show PDF page ${e.page}</summary><img loading="lazy" src="${e.image_url}" alt="PDF page ${e.page}"></details>`;
- return h+'</div>'}).join('')}
+ if(e.text)h+=`<p>${esc(e.text)}</p>`;
+ if(e.image_url)h+=`<button type="button" data-page="${+e.page}">Show PDF page ${+e.page}</button>`;
+ return h+'</details>'}).join('')}
+
 async function ask(text){
- log.insertAdjacentHTML('beforeend',`<div class="msg q">${esc(text)}</div>`);
- const box=document.createElement('div');box.className='msg';box.innerHTML='<span class="ans mut">Thinking…</span><div class="evs"></div><div class="met mut"></div>';
- log.appendChild(box);const ans=box.querySelector('.ans');let first=true;
+ if(busy)return;busy=true;light([]);
+ log.insertAdjacentHTML('beforeend',`<div class="q">${esc(text)}</div><div class="card"><div class="ans busy"></div><div class="evs"></div><div class="met"></div></div>`);
+ const box=log.lastElementChild,ans=box.querySelector('.ans');box.scrollIntoView({block:'center'});
  try{
   const r=await fetch('/chat/stream',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:text,session_id:sid})});
-  if(!r.ok){const j=await r.json().catch(()=>({}));ans.textContent='Error: '+(j.detail?JSON.stringify(j.detail):r.status);return}
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(JSON.stringify(j.detail||r.status))}
   const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
-  while(true){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
-   let i;while((i=buf.indexOf('\n\n'))>=0){const part=buf.slice(0,i);buf=buf.slice(i+2);
+  for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+   while((i=buf.indexOf('\n\n'))>=0){const part=buf.slice(0,i);buf=buf.slice(i+2);
     const ev=part.match(/^event: (\w+)/)[1],d=JSON.parse(part.match(/data: (.*)$/m)[1]);
-    if(ev==='sources'){sid=d.session_id;box.querySelector('.evs').innerHTML=evidenceHTML(d.evidence)}
-    else if(ev==='token'){if(first){ans.textContent='';ans.classList.remove('mut');first=false}ans.textContent+=d.t}
-    else if(ev==='error'){ans.textContent='Error: '+d.detail}
-    else if(ev==='done'){const m=d.metrics;box.querySelector('.met').textContent=`retrieval ${m.retrieval_ms} ms · LLM ${m.llm_ms} ms · total ${m.total_ms} ms · ~${m.prompt_tokens_est}+${m.completion_tokens_est} tokens · ~$${m.cost_usd_est}${m.llm_called?'':' · LLM not called'}`}}}
- }catch(e){ans.textContent='Network error: '+e}
- loadStats();window.scrollTo(0,document.body.scrollHeight)}
-async function loadStats(){try{const s=await (await fetch('/stats')).json();document.getElementById('stats').textContent=`${s.questions} questions · avg ${s.avg_total_ms} ms · ~$${s.cost_usd_est.toFixed(4)}`}catch{}}
-document.getElementById('f').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(!t)return;q.value='';ask(t)};
+    if(ev==='sources'){sid=d.session_id;light(d.sources);box.querySelector('.evs').innerHTML=evidence(d.evidence)}
+    else if(ev==='token')ans.textContent+=d.t;
+    else if(ev==='error')ans.textContent='Error: '+d.detail;
+    else if(ev==='done'){const m=d.metrics;box.querySelector('.met').textContent=`Search ${m.retrieval_ms} ms, model ${m.llm_ms} ms, total ${m.total_ms} ms, about ${m.prompt_tokens_est+m.completion_tokens_est} tokens`}}}
+ }catch(e){ans.textContent='The request failed: '+e.message+'. Check that the server is running, then ask again.'}
+ ans.classList.remove('busy');busy=false;stats()}
+async function stats(){try{const s=await(await fetch('/stats')).json();$('stats').textContent=s.questions+' questions asked '}catch{}}
+$('f').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t&&!busy){q.value='';ask(t)}};
 document.querySelectorAll('.ex button').forEach(b=>b.onclick=()=>ask(b.textContent));
-document.getElementById('clr').onclick=async()=>{if(sid)await fetch('/chat/'+sid,{method:'DELETE'});sid=null;log.innerHTML=''};
-loadStats();
+log.onclick=e=>{const p=e.target.dataset.page;if(p){show(p);$('view').scrollIntoView({block:'nearest'})}};
+$('clr').onclick=async()=>{if(busy)return;if(sid)await fetch('/chat/'+sid,{method:'DELETE'}).catch(()=>{});sid=null;log.innerHTML='';$('view').innerHTML='';light([])};
+stats();
 </script></body></html>

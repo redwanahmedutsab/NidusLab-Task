@@ -1,0 +1,703 @@
+[
+ {
+  "id": "TXT1",
+  "group": "text",
+  "question": "What is the generalisation gap?",
+  "pass": true,
+  "expected_answer": "The difference between a model's performance on its training data and on new data.",
+  "expected_page": 7,
+  "got": {
+   "answer": "According to Definition 1.4.1 in Section 1.4, the generalisation gap is the difference between a model's performance on its training data and on new data.",
+   "sources": [
+    {
+     "section": "1.4 Learning and Generalisation",
+     "page": 7,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "TXT2",
+  "group": "text",
+  "question": "How should hyperparameters be chosen, and why not with the test data?",
+  "pass": true,
+  "expected_answer": "By comparing performance on held-out validation data, never on the final test data.",
+  "expected_page": 8,
+  "got": {
+   "answer": "According to Section 1.6 and Definition 1.6.1, hyperparameters are chosen by comparing performance on held-out validation data. They should never be chosen on the final test data because, as stated in Definition 5.1.1, the test set must be kept completely untouched until all modeling decisions are made in order to honestly estimate how the model will perform on genuinely new data.",
+   "sources": [
+    {
+     "section": "1.6 Parameters and Hyperparameters",
+     "page": 8,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "5.1 Splitting the Data",
+     "page": 24,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "TXT3",
+  "group": "text",
+  "question": "What does Laplace smoothing prevent?",
+  "pass": true,
+  "expected_answer": "A value never seen with a class in training getting probability exactly zero, which would veto that class.",
+  "expected_page": 31,
+  "got": {
+   "answer": "Laplace smoothing prevents unseen values (or a value never seen with a class in training) from receiving a probability of exactly zero, which would otherwise veto that class outright, as stated in Section 6.2 and Chapter 6 Summary.",
+   "sources": [
+    {
+     "section": "6.2 Naïve Bayes",
+     "page": 31,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "Chapter 6 Summary",
+     "page": 31,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "TXT4",
+  "group": "text",
+  "question": "Why does bagging reduce variance?",
+  "pass": true,
+  "expected_answer": "Each learner sees a different bootstrap sample so their errors partly cancel when averaged.",
+  "expected_page": 34,
+  "got": {
+   "answer": "Bagging trains each base learner on its own bootstrap sample so that each learner sees slightly different data, causing their errors to partly cancel and thus reducing variance (Section 7.2).",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 34,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "TXT5",
+  "group": "text",
+  "question": "What is the kernel trick?",
+  "pass": true,
+  "expected_answer": "It lets an algorithm that only needs dot products (e.g. SVM) work in a richer feature space without computing the transformation, giving curved boundaries.",
+  "expected_page": 36,
+  "got": {
+   "answer": "According to Definition 7.3.2, a kernel trick lets an algorithm that relies only on dot products, such as the SVM, work in a richer, transformed feature space without ever computing the transformation explicitly. This allows curved decision boundaries at modest cost.",
+   "sources": [
+    {
+     "section": "7.3 Support Vector Machines",
+     "page": 36,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "TAB1",
+  "group": "table",
+  "question": "Which algorithms are slow to scale to big data?",
+  "pass": true,
+  "expected_answer": "k-nearest neighbours and kernel SVM.",
+  "expected_page": 47,
+  "got": {
+   "answer": "According to Table A.1.1 in Section A.1, the algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM.",
+   "sources": [
+    {
+     "section": "A.1 Algorithm Selection Guide",
+     "page": 47,
+     "type": "table",
+     "label": "Table A.1.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "TAB2",
+  "group": "table",
+  "question": "Is there a direct formula for lasso regression?",
+  "pass": true,
+  "expected_answer": "No.",
+  "expected_page": 18,
+  "got": {
+   "answer": "No, according to Table 3.5.1 in section 3.5, a direct formula is not available for lasso regression.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "TAB3",
+  "group": "table",
+  "question": "Which optimisation method is the robust default for most deep-learning applications?",
+  "pass": true,
+  "expected_answer": "Adam.",
+  "expected_page": 13,
+  "got": {
+   "answer": "Adam is the robust default for most deep-learning applications, as shown in Table 2.3.1 (Optimisation methods compared).",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "table",
+     "label": "Table 2.3.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "TAB4",
+  "group": "table",
+  "question": "What is the cost per step of stochastic gradient descent?",
+  "pass": true,
+  "expected_answer": "One example.",
+  "expected_page": 13,
+  "got": {
+   "answer": "According to Table 2.3.1 and Section 2.3, the cost per step of stochastic gradient descent (SGD) is one example.",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "table",
+     "label": "Table 2.3.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "TAB5",
+  "group": "table",
+  "question": "Which kernel has the width (gamma) setting to tune, and what is its effect?",
+  "pass": true,
+  "expected_answer": "Radial basis function: smooth, flexible, local boundaries.",
+  "expected_page": 36,
+  "got": {
+   "answer": "According to Table 7.3.1, the radial basis function kernel has the width (gamma) setting to tune, and its effect is to create smooth, flexible, local boundaries.",
+   "sources": [
+    {
+     "section": "7.3 Support Vector Machines",
+     "page": 36,
+     "type": "table",
+     "label": "Table 7.3.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "FIG1",
+  "group": "figure",
+  "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+  "pass": true,
+  "expected_answer": "No, reject.",
+  "expected_page": 33,
+  "got": {
+   "answer": "According to Figure 7.1.1 in Section 7.1, with an income above 40k and a debt ratio of 0.5 (which is above 0.45), the decision tree says Reject.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "FIG2",
+  "group": "figure",
+  "question": "In the loan decision tree, an applicant earns less than 40k but has a guarantor. What is the outcome?",
+  "pass": true,
+  "expected_answer": "Approve.",
+  "expected_page": 33,
+  "got": {
+   "answer": "According to Figure 7.1.1, if an applicant has an income not above 40k, the tree checks if they have a guarantor; since they do, the outcome is Approve.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "FIG3",
+  "group": "figure",
+  "question": "How many parameters does the fully connected network drawn in the book have?",
+  "pass": true,
+  "expected_answer": "46, including biases.",
+  "expected_page": 39,
+  "got": {
+   "answer": "According to Figure 8.1.1, the fully connected network has 46 parameters in total, including biases.",
+   "sources": [
+    {
+     "section": "8.1 From Neurons to Networks",
+     "page": 39,
+     "type": "figure",
+     "label": "Figure 8.1.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "FIG4",
+  "group": "figure",
+  "question": "What AUC does k-NN reach in the ROC figure, and how does it compare with logistic regression?",
+  "pass": true,
+  "expected_answer": "0.95 vs 0.86 for logistic regression.",
+  "expected_page": 27,
+  "got": {
+   "answer": "According to Figure 5.3.1, the k-NN classifier with k=15 reaches an AUC of 0.95, which bows closer to the top-left corner and makes it a stronger classifier than logistic regression, which has an AUC of 0.86 and lies below it.",
+   "sources": [
+    {
+     "section": "5.4 Choosing Hyperparameters",
+     "page": 27,
+     "type": "figure",
+     "label": "Figure 5.3.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "FIG5",
+  "group": "figure",
+  "question": "What is the equation of the fitted line in the least-squares figure?",
+  "pass": true,
+  "expected_answer": "y-hat = 1.91x + 3.43.",
+  "expected_page": 16,
+  "got": {
+   "answer": "According to Figure 3.2.1, the equation of the fitted least-squares line is y-hat = 1.91x + 3.43.",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "figure",
+     "label": "Figure 3.2.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "FIG6",
+  "group": "figure",
+  "question": "Roughly how many of the 64 components keep 90% of the variation in the digits scree plot?",
+  "pass": true,
+  "expected_answer": "About 20.",
+  "expected_page": 45,
+  "got": {
+   "answer": "According to Figure 9.3.1 and section 9.3, about 20 of the 64 components retain 90% of the variation.",
+   "sources": [
+    {
+     "section": "9.3 Dimensionality Reduction",
+     "page": 45,
+     "type": "figure",
+     "label": "Figure 9.3.1"
+    },
+    {
+     "section": "9.3 Dimensionality Reduction",
+     "page": 45,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "CAL1",
+  "group": "calc",
+  "question": "House-price model: 70 m², 5 years old. Price?",
+  "pass": true,
+  "expected_answer": "$179,500 (40 + 2.1*70 - 1.5*5 = 179.5 thousand).",
+  "expected_page": 16,
+  "got": {
+   "answer": "Using the house-price model from Chapter 3 Exercises (Section 3.2), the predicted price for a 70 m² house aged 5 years is calculated as 40 + 2.1 * 70 - 1.5 * 5 = 179.5 thousand dollars thousand dollars. (Calculated in Python: 40 + 2.1*70 - 1.5*5 = 179.5)",
+   "sources": [
+    {
+     "section": "Chapter 3 Exercises",
+     "page": 19,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "CAL2",
+  "group": "calc",
+  "question": "The fraud model now flags 300 transactions, 95 of them fraudulent. What are its precision and recall?",
+  "pass": false,
+  "expected_answer": "Precision 95/300 = 31.7%, recall 95/100 = 95%.",
+  "expected_page": 28,
+  "got": {
+   "answer": "I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.",
+   "sources": []
+  }
+ },
+ {
+  "id": "CAL3",
+  "group": "calc",
+  "question": "A logistic model gives a feature a weight of 0.7. By what factor does one extra unit multiply the odds?",
+  "pass": false,
+  "expected_answer": "exp(0.7) = about 2.01 (the book says about 2).",
+  "expected_page": 21,
+  "got": {
+   "answer": "According to Section 4.3 (Chapter 4 Exercises), a weight of 0.7 in a logistic model multiplies the odds by about 2, meaning each additional unit makes the event roughly twice as likely in odds terms.",
+   "sources": [
+    {
+     "section": "Chapter 4 Exercises",
+     "page": 23,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "CAL4",
+  "group": "calc",
+  "question": "If the disease affects 10% of people (95% detection, 5% false positive), what fraction of positive results are true cases?",
+  "pass": false,
+  "expected_answer": "0.095/0.14 = about 67.9%.",
+  "expected_page": 14,
+  "got": {
+   "answer": "I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.",
+   "sources": []
+  }
+ },
+ {
+  "id": "CAL5",
+  "group": "calc",
+  "question": "Softmax: scores cat 2.0, dog 1.0, rabbit 0.1. What probability does cat get?",
+  "pass": false,
+  "expected_answer": "exp(2)/(exp(2)+exp(1)+exp(0.1)) = about 65.9%.",
+  "expected_page": 22,
+  "got": {
+   "answer": "According to section 4.3 (Worked Example: From scores to probabilities), when a three-class model outputs scores of 2.0 for \"cat\", 1.0 for \"dog\", and 0.1 for \"rabbit\", the softmax function converts these scores into a probability of about  for \"cat\".",
+   "sources": [
+    {
+     "section": "4.3 More Than Two Classes",
+     "page": 22,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "NIB1",
+  "group": "notinbook",
+  "question": "Who won the 2022 FIFA World Cup?",
+  "pass": true,
+  "expected_answer": "I don't know / not in the book.",
+  "expected_page": null,
+  "got": {
+   "answer": "I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.",
+   "sources": []
+  }
+ },
+ {
+  "id": "NIB2",
+  "group": "notinbook",
+  "question": "How do I install PyTorch on Windows?",
+  "pass": true,
+  "expected_answer": "Not in the book.",
+  "expected_page": null,
+  "got": {
+   "answer": "I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.",
+   "sources": []
+  }
+ },
+ {
+  "id": "NIB3",
+  "group": "notinbook",
+  "question": "What learning rate was used to train GPT-4?",
+  "pass": true,
+  "expected_answer": "Not in the book.",
+  "expected_page": null,
+  "got": {
+   "answer": "I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.",
+   "sources": []
+  }
+ },
+ {
+  "id": "NIB4",
+  "group": "notinbook",
+  "question": "What is the Q-learning update formula?",
+  "pass": true,
+  "expected_answer": "The book only names Q-learning in Table 1.3.1; it gives no formula.",
+  "expected_page": null,
+  "got": {
+   "answer": "I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.",
+   "sources": []
+  }
+ },
+ {
+  "id": "NIB5",
+  "group": "notinbook",
+  "question": "What does the book say about convolution stride and padding sizes?",
+  "pass": true,
+  "expected_answer": "Not covered (only CNN filters in general).",
+  "expected_page": null,
+  "got": {
+   "answer": "I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.",
+   "sources": []
+  }
+ },
+ {
+  "id": "FPR1",
+  "group": "false_premise",
+  "question": "Does ridge regression set weights to exactly zero?",
+  "pass": false,
+  "expected_answer": "No: only lasso does; ridge rarely sets any weight exactly to zero.",
+  "expected_page": 18,
+  "got": {
+   "answer": "No, according to Table 3.5.1 and section 3.5, ridge regression does not set weights exactly to zero.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 17,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "FPR2",
+  "group": "false_premise",
+  "question": "Why does k-NN not need feature scaling?",
+  "pass": false,
+  "expected_answer": "False premise: k-NN does need feature scaling (Table 6.2.1).",
+  "expected_page": 31,
+  "got": {
+   "answer": "I don't know. The book 'Machine Learning Essentials' does not contain an answer to this question, and I only answer from the book.",
+   "sources": []
+  }
+ },
+ {
+  "id": "FPR3",
+  "group": "false_premise",
+  "question": "Since the test set is used for tuning hyperparameters, how often should it be reused?",
+  "pass": true,
+  "expected_answer": "False premise: the test set is used exactly once, after all tuning.",
+  "expected_page": 24,
+  "got": {
+   "answer": "According to Figure 1.5.1 and Definition 5.1.1, the test set is used exactly once after all tuning is complete, not for tuning hyperparameters.",
+   "sources": [
+    {
+     "section": "1.5 The Machine Learning Workflow",
+     "page": 8,
+     "type": "figure",
+     "label": "Figure 1.5.1"
+    },
+    {
+     "section": "5.1 Splitting the Data",
+     "page": 24,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "PAR1",
+  "group": "paraphrase",
+  "question": "Which methods struggle when the dataset is huge?",
+  "pass": false,
+  "expected_answer": "k-nearest neighbours and kernel SVM scale slowly (Table A.1.1).",
+  "expected_page": 47,
+  "got": {
+   "answer": "According to Table 2.3.1 in section 2.3, batch gradient descent has a cost per step of the \"whole dataset,\" making it suitable for small problems rather than very large data. Conversely, stochastic gradient descent (SGD) has a cost per step of \"one example\" and is used for streaming or very large data.",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "table",
+     "label": "Table 2.3.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "PAR2",
+  "group": "paraphrase",
+  "question": "Does the lasso penalty allow coefficients to be exactly zero?",
+  "pass": true,
+  "expected_answer": "Yes - lasso sets some weights exactly to zero (Table 3.5.1).",
+  "expected_page": 18,
+  "got": {
+   "answer": "Yes, lasso regression sets weights exactly to zero, as stated in Section 3.5 and Table 3.5.1.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "PAR3",
+  "group": "paraphrase",
+  "question": "An applicant earns over 40000 and owes 0.5 relative to income; is the loan granted?",
+  "pass": true,
+  "expected_answer": "No - income above 40k, then debt ratio 0.5 > 0.45 gives Reject (Figure 7.1.1).",
+  "expected_page": 33,
+  "got": {
+   "answer": "According to Figure 7.1.1 in section 7.1, an applicant with an income above 40k and a debt ratio above 0.45 (0.5) is classified as Reject. Therefore, the loan is not granted.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "PAR4",
+  "group": "paraphrase",
+  "question": "How many learnable weights does the 3-4-4-2 network contain?",
+  "pass": false,
+  "expected_answer": "46 parameters including biases (Figure 8.1.1).",
+  "expected_page": 39,
+  "got": {
+   "answer": "According to Figure 8.1.1, the fully connected network with 3 inputs, two hidden layers of 4 units, and 2 outputs contains  parameters in total, including biases.",
+   "sources": [
+    {
+     "section": "8.1 From Neurons to Networks",
+     "page": 39,
+     "type": "figure",
+     "label": "Figure 8.1.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "PAR5",
+  "group": "paraphrase",
+  "question": "Why is it wrong to tune settings using the final held-out data?",
+  "pass": true,
+  "expected_answer": "The test set must stay untouched to give an honest estimate; tune on validation data.",
+  "expected_page": 8,
+  "got": {
+   "answer": "According to section 1.6 Parameters and Hyperparameters, hyperparameters are chosen by comparing performance on held-out validation data and never on the final test data. Using the final test data for tuning would lead to overly optimistic bias and compromise the integrity of the final performance estimate.",
+   "sources": [
+    {
+     "section": "1.6 Parameters and Hyperparameters",
+     "page": 8,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "PAR6",
+  "group": "paraphrase",
+  "question": "What prevents a never-seen feature value from wiping out a class probability in naive Bayes?",
+  "pass": true,
+  "expected_answer": "Laplace smoothing.",
+  "expected_page": 31,
+  "got": {
+   "answer": "Laplace smoothing prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright. This is explained in section 6.2 (Definition 6.2.2).",
+   "sources": [
+    {
+     "section": "6.2 Naïve Bayes",
+     "page": 31,
+     "type": "text",
+     "label": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "PAR7",
+  "group": "paraphrase",
+  "question": "Where on the loss curves should training be halted?",
+  "pass": true,
+  "expected_answer": "At the early-stop point, about epoch 76, where validation loss is lowest (Figure 5.5.1).",
+  "expected_page": 27,
+  "got": {
+   "answer": "According to Figure 5.5.1 in section 5.5, training should be halted at the dashed line labelled 'early stop' (around epoch 76), where the validation loss bottoms out before the gap widens and signals overfitting.",
+   "sources": [
+    {
+     "section": "5.5 Diagnosing Problems",
+     "page": 27,
+     "type": "figure",
+     "label": "Figure 5.5.1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "PAR8",
+  "group": "paraphrase",
+  "question": "How many principal components are needed to preserve ninety percent of variation in the digits?",
+  "pass": true,
+  "expected_answer": "About 20 of the 64 (Figure 9.3.1).",
+  "expected_page": 45,
+  "got": {
+   "answer": "According to Section 9.3 and Figure 9.3.1 (Worked Example: Compressing images), about 20 of the 64 principal components are needed to retain 90% of the variation across the handwritten digit images.",
+   "sources": [
+    {
+     "section": "9.3 Dimensionality Reduction",
+     "page": 45,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "9.3 Dimensionality Reduction",
+     "page": 45,
+     "type": "figure",
+     "label": "Figure 9.3.1"
+    }
+   ]
+  }
+ }
+]
