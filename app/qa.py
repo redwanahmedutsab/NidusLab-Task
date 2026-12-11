@@ -84,7 +84,10 @@ def run(store, question, history=None, llm=None):
     if history:
         convo = "Earlier conversation (for reference only):\n" + "\n".join(
             f"Q: {h['q']}\nA: {h['a'][:300]}" for h in history[-3:]) + "\n\n"
-    user = f"{convo}Context blocks:\n\n{_context(hits)}\n\nQuestion: {question}"
+    unknown = store.unknown_terms(question) if hasattr(store, "unknown_terms") else []
+    note = (f"Note: these terms from the question do not appear anywhere in the book: {', '.join(unknown)}. "
+            "If the question depends on them, the book cannot answer it.\n\n") if unknown else ""
+    user = f"{convo}Context blocks:\n\n{_context(hits)}\n\n{note}Question: {question}"
     meta["llm_called"] = True
     t2 = time.perf_counter()
     try:

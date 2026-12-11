@@ -10,12 +10,14 @@ Machine_Learning_Essentials.pdf
                   figure -> 1 chunk (caption + figure_descriptions.json + labels inside drawing)
                   formula -> kept inside its Definition chunk, type "formula"
   -> data/chunks.json  (id, type, section, page, label, caption, text)
-  -> retrieval.py  embed every chunk (TF-IDF or sentence-transformers) -> numpy vector store
+  -> retrieval.py  per chunk: TF-IDF vector (kept in memory) + dense embedding (sentence-transformers, or LSA fallback)
+                   dense vectors -> ChromaDB collection (data/chroma), cosine distance
 
 QUESTION
 POST /ask {"question"} --validate (422 if empty)
-  -> search: cosine sim + boost for "Table x.y.z / Figure x.y.z / page n"  -> top 8 chunks
-  -> if best similarity < 0.05: "I don't know", sources []   (LLM not called)
+  -> search: TF-IDF cosine + W * ChromaDB dense cosine + boost for "Table x.y.z / Figure x.y.z / page n"  -> top 8 chunks
+  -> if best TF-IDF similarity < 0.05: "I don't know", sources []   (LLM not called)
+  -> question words that never occur in the book (e.g. GPT-4) are added to the prompt as a note
   -> LLM (key from env) sees ONLY the 8 chunks, returns JSON {answerable, answer, expression, used}
        answerable=false -> "I don't know", sources []
        expression       -> calc.py safe evaluator -> number inserted into answer + working shown

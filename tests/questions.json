@@ -399,5 +399,122 @@
     "once"
    ]
   ]
+ },
+ {
+  "id": "PAR1",
+  "group": "paraphrase",
+  "question": "Which methods struggle when the dataset is huge?",
+  "expected_answer": "k-nearest neighbours and kernel SVM scale slowly (Table A.1.1).",
+  "expected_page": 47,
+  "expected_label": "Table A.1.1",
+  "keywords": [
+   [
+    "nearest",
+    "k-nn",
+    "knn"
+   ],
+   [
+    "svm"
+   ]
+  ]
+ },
+ {
+  "id": "PAR2",
+  "group": "paraphrase",
+  "question": "Does the lasso penalty allow coefficients to be exactly zero?",
+  "expected_answer": "Yes - lasso sets some weights exactly to zero (Table 3.5.1).",
+  "expected_page": 18,
+  "expected_label": "Table 3.5.1",
+  "keywords": [
+   [
+    "yes"
+   ],
+   [
+    "lasso"
+   ]
+  ]
+ },
+ {
+  "id": "PAR3",
+  "group": "paraphrase",
+  "question": "An applicant earns over 40000 and owes 0.5 relative to income; is the loan granted?",
+  "expected_answer": "No - income above 40k, then debt ratio 0.5 > 0.45 gives Reject (Figure 7.1.1).",
+  "expected_page": 33,
+  "expected_label": "Figure 7.1.1",
+  "keywords": [
+   [
+    "reject",
+    "not approve",
+    "no"
+   ]
+  ]
+ },
+ {
+  "id": "PAR4",
+  "group": "paraphrase",
+  "question": "How many learnable weights does the 3-4-4-2 network contain?",
+  "expected_answer": "46 parameters including biases (Figure 8.1.1).",
+  "expected_page": 39,
+  "expected_label": "Figure 8.1.1",
+  "keywords": [
+   [
+    "46"
+   ]
+  ]
+ },
+ {
+  "id": "PAR5",
+  "group": "paraphrase",
+  "question": "Why is it wrong to tune settings using the final held-out data?",
+  "expected_answer": "The test set must stay untouched to give an honest estimate; tune on validation data.",
+  "expected_page": 8,
+  "expected_label": "",
+  "keywords": [
+   [
+    "validation",
+    "test"
+   ]
+  ]
+ },
+ {
+  "id": "PAR6",
+  "group": "paraphrase",
+  "question": "What prevents a never-seen feature value from wiping out a class probability in naive Bayes?",
+  "expected_answer": "Laplace smoothing.",
+  "expected_page": 31,
+  "expected_label": "",
+  "keywords": [
+   [
+    "laplace",
+    "smoothing"
+   ]
+  ]
+ },
+ {
+  "id": "PAR7",
+  "group": "paraphrase",
+  "question": "Where on the loss curves should training be halted?",
+  "expected_answer": "At the early-stop point, about epoch 76, where validation loss is lowest (Figure 5.5.1).",
+  "expected_page": 27,
+  "expected_label": "Figure 5.5.1",
+  "keywords": [
+   [
+    "76",
+    "early"
+   ]
+  ]
+ },
+ {
+  "id": "PAR8",
+  "group": "paraphrase",
+  "question": "How many principal components are needed to preserve ninety percent of variation in the digits?",
+  "expected_answer": "About 20 of the 64 (Figure 9.3.1).",
+  "expected_page": 45,
+  "expected_label": "Figure 9.3.1",
+  "keywords": [
+   [
+    "20"
+   ]
+  ]
  }
 ]

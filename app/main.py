@@ -111,7 +111,7 @@ def _do_chat(body: Chat):
         STATS["questions"] += 1
         STATS["llm_calls"] += int(meta["llm_called"])
         for k in ("total_ms", "llm_ms", "prompt_tokens_est", "completion_tokens_est", "cost_usd_est"):
-            STATS[k] += meta.get(k, meta.get(k, 0))
+            STATS[k] += meta.get(k, 0)
     return sid, result, meta
 
 

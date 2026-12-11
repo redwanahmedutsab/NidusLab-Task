@@ -119,3 +119,37 @@ def test_page_image_and_index_and_stats():
     assert client.get("/page/99.png").status_code == 404
     assert "<title>" in client.get("/").text
     assert "questions" in client.get("/stats").json()
+
+
+# ------------------------------------------------------------ retrieval / safeguards added in the review
+def test_dense_vectors_live_in_chromadb():
+    store = main.get_store()
+    assert store.index is not None and store.index.name == "chromadb"
+    assert store.index.n == len(store.chunks)
+
+
+def test_unknown_terms_flags_things_not_in_the_book():
+    store = main.get_store()
+    assert "GPT-4" in store.unknown_terms("What learning rate was used to train GPT-4?")
+    assert store.unknown_terms("House-price model: 70 m², 5 years old. Price?") == []
+    assert store.unknown_terms("Does ridge regression set weights to exactly zero?") == []
+
+
+def test_unknown_term_note_reaches_the_llm(monkeypatch):
+    seen = {}
+    def spy(system, user):
+        seen["u"] = user
+        return {"answerable": False}
+    r = qa.answer_question(main.get_store(), "What learning rate was used to train GPT-4?", llm=spy)
+    assert "GPT-4" in seen["u"] and "do not appear anywhere in the book" in seen["u"]
+    assert r["sources"] == [] and r["answer"].startswith("I don't know")
+
+
+def test_workflow_figure_description_matches_the_drawing():
+    f = next(c for c in main.get_store().chunks if c["label"] == "Figure 1.5.1")
+    assert "Tune hyper-parameters" in f["text"] and "Collect & clean data" in f["text"]
+
+
+def test_hybrid_search_finds_paraphrase():
+    top = main.get_store().search("Does the lasso penalty allow coefficients to be exactly zero?", 8)
+    assert any(h[0]["label"] == "Table 3.5.1" for h in top)

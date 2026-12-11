@@ -311,7 +311,7 @@
   "page": 8,
   "label": "Figure 1.5.1",
   "caption": "The iterative machine learning workflow. The test set is used only once, after all tuning is complete.",
-  "text": "Figure 1.5.1. The iterative machine learning workflow. The test set is used only once, after all tuning is complete.\nDescription: Flow diagram of the iterative machine learning workflow, boxes joined by arrows in this order: Define problem -> Collect & clean data -> Engineer features -> Train model -> Evaluate on validation set -> Final test set check -> Deploy & monitor. A feedback arrow labelled 'Tune hyperparameters' goes from the validation evaluation back to Train model, and an arrow labelled 'new data' returns from Deploy & monitor to the start of the loop. The test set is used only once, after all tuning is complete.\nText labels found in the drawing: Define problem | Collect & clean data | Engineer | features | Train model | Evaluate on validation set Tune hyper- | parameters Final test set check Deploy & | monitor | new data",
+  "text": "Figure 1.5.1. The iterative machine learning workflow. The test set is used only once, after all tuning is complete.\nDescription: Flow diagram of the iterative machine learning workflow, drawn in two rows of boxes. Top row, left to right: Define problem -> Collect & clean data -> Engineer features -> Train model. An arrow goes down from Train model to Evaluate on validation set (bottom row, far right). The bottom row then runs right to left: Evaluate on validation set -> Tune hyper-parameters -> Final test set check -> Deploy & monitor. A curved arrow from Tune hyper-parameters goes back up to Train model (the tuning loop). A dashed orange arrow labelled 'new data' goes from Deploy & monitor back up to Collect & clean data. The test set is used only once, after all tuning is complete.\nText labels found in the drawing: Define problem | Collect & clean data | Engineer | features | Train model | Evaluate on validation set Tune hyper- | parameters Final test set check Deploy & | monitor | new data",
   "id": "c034"
  },
  {
@@ -968,7 +968,7 @@
   "page": 21,
   "label": "Figure 4.1.1",
   "caption": "Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.",
-  "text": "Figure 4.1.1. Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.\nDescription: Two plots. Left: the sigmoid curve sigma(z)=1/(1+e^-z) for z from -5 to 5, an S-shape rising from 0 to 1 and passing through 0.5 at z=0 (dotted guide lines at z=0 and 0.5). Right: coloured probability map P(y=1|x) over x1 and x2 (-4 to 4) with a colour bar from 0.00 to 0.90; blue points (class 0) lie lower-left, red points (class 1) upper-right; a straight black line running from upper-left to lower-right is the decision boundary where the probability is one half.\nText labels found in the drawing: −5 0 5 z | 0.0 | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 | Sigmoid σ(z) = 1/(1 + e−z) | −4 −2 0 2 4 x1 | −4 | −2 | 0 | 2 | 4 | x2 | Logistic regression: P(y = 1 ∣x) | 0.00 | 0.15 | 0.30 | 0.45 | 0.60 | 0.75 | 0.90",
+  "text": "Figure 4.1.1. Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.\nDescription: Two plots. Left: the sigmoid curve sigma(z)=1/(1+e^-z) for z from about -8 to 8 (axis ticks at -5, 0, 5), an S-shape rising from 0 to 1 and passing through 0.5 at z=0 (dotted guide lines at z=0 and 0.5). Right: coloured probability map P(y=1|x) over x1 and x2 (-4 to 4) with a colour bar from 0.00 to 0.90; blue points (class 0) lie lower-left, red points (class 1) upper-right; a straight black line running from upper-left to lower-right is the decision boundary where the probability is one half.\nText labels found in the drawing: −5 0 5 z | 0.0 | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 | Sigmoid σ(z) = 1/(1 + e−z) | −4 −2 0 2 4 x1 | −4 | −2 | 0 | 2 | 4 | x2 | Logistic regression: P(y = 1 ∣x) | 0.00 | 0.15 | 0.30 | 0.45 | 0.60 | 0.75 | 0.90",
   "id": "c107"
  },
  {
@@ -1355,7 +1355,7 @@
   "page": 29,
   "label": "Figure 6.1.1",
   "caption": "Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventyfive oversmooth.",
-  "text": "Figure 6.1.1. Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventyfive oversmooth.\nDescription: Three decision-region plots of k-NN on two interleaved crescent-shaped classes (blue upper crescent, red lower crescent). k=1: very jagged, fragmented boundary with small islands that follows every point, including noise (overfits). k=15: a smooth boundary that follows the crescents well. k=75: an almost straight, over-smoothed boundary that loses detail (oversmooths).\nText labels found in the drawing: k = 1 k = 15 k = 75",
+  "text": "Figure 6.1.1. Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventyfive oversmooth.\nDescription: Three decision-region plots of k-NN on two interleaved crescent-shaped classes (blue upper crescent, red lower crescent). k=1: very jagged, fragmented boundary with small islands that follows every point, including noise (overfits). k=15: a smooth boundary that follows the crescents well. k=75: a boundary that is nearly a straight diagonal and over-smoothed, losing detail of the crescents (oversmooths).\nText labels found in the drawing: k = 1 k = 15 k = 75",
   "id": "c150"
  },
  {
@@ -1859,7 +1859,7 @@
   "page": 39,
   "label": "Figure 8.2.1",
   "caption": "Common activation functions.",
-  "text": "Figure 8.2.1. Common activation functions.\nDescription: Plot of common activation functions for z from -4 to 4 (vertical axis -1 to 3): Sigmoid (blue) S-curve from 0 to 1 passing 0.5 at z=0; tanh (orange) S-curve from -1 to 1 passing 0 at z=0; ReLU (green) is 0 for negative z and equals z (a straight rising line) for positive z, reaching 3 at z=3; Leaky ReLU (dashed purple) is like ReLU but with a small slope below zero (slightly negative values).\nText labels found in the drawing: −4 −3 −2 −1 0 1 2 3 4 z | −1 | 0 | 1 | 2 | 3 Sigmoid tanh ReLU | Leaky ReLU",
+  "text": "Figure 8.2.1. Common activation functions.\nDescription: Plot of common activation functions for z from -4 to 4 (vertical axis -1 to 3): Sigmoid (blue) S-curve from 0 to 1 passing 0.5 at z=0; tanh (orange) S-curve from -1 to 1 passing 0 at z=0; ReLU (green) is 0 for negative z and equals z (a straight rising line) for positive z, reaching 3 at z=3; Leaky ReLU (dashed purple) is like ReLU but with a small slope below zero (slightly negative values, about -0.4 at z=-4).\nText labels found in the drawing: −4 −3 −2 −1 0 1 2 3 4 z | −1 | 0 | 1 | 2 | 3 Sigmoid tanh ReLU | Leaky ReLU",
   "id": "c206"
  },
  {

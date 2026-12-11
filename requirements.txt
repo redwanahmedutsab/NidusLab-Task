@@ -6,4 +6,5 @@ numpy
 httpx
 python-dotenv
 pytest
-# optional dense embeddings: sentence-transformers
+chromadb
+# recommended for real semantic search (large download): pip install sentence-transformers

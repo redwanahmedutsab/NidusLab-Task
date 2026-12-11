@@ -30,7 +30,7 @@ def call_llm(system: str, user: str, timeout: float = 45.0) -> dict:
     try:
         if provider == "gemini":
             key = os.environ["GEMINI_API_KEY"]
-            model = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
+            model = os.getenv("LLM_MODEL", "gemini-2.5-flash")
             r = httpx.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                            headers={"x-goog-api-key": key}, timeout=timeout,
                            json={"systemInstruction": {"parts": [{"text": system}]},
